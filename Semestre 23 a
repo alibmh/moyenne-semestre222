@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calcul de la Moyenne Semestrielle</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 420px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 6px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #f1f5f9;
+    }
+    input {
+      width: 60px;
+      padding: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 12px;
+    }
+    .result {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .admis { color: green; }
+    .ajourne { color: red; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Moyenne Semestrielle</h2><table>
+  <tr>
+    <th>Module</th>
+    <th>Coef</th>
+    <th>TD /20</th>
+    <th>Examen /20</th>
+  </tr>
+
+  <tr data-type="tdex"><td>Gestion industrielle</td><td>3</td><td><input type="number" step="0.01"></td><td><input type="number" step="0.01"></td></tr>
+  <tr data-type="tdex"><td>Logique combinatoire et séquentielle</td><td>2</td><td><input type="number" step="0.01"></td><td><input type="number" step="0.01"></td></tr>
+  <tr data-type="tdex"><td>Méthode numérique</td><td>2</td><td><input type="number" step="0.01"></td><td><input type="number" step="0.01"></td></tr>
+  <tr data-type="tdex"><td>Recherche opérationnelle</td><td>2</td><td><input type="number" step="0.01"></td><td><input type="number" step="0.01"></td></tr>
+
+  <tr data-type="exam"><td>TP logique combinatoire et séquentielle</td><td>1</td><td>-</td><td><input type="number" step="0.01"></td></tr>
+  <tr data-type="exam"><td>TP méthode numérique</td><td>1</td><td>-</td><td><input type="number" step="0.01"></td></tr>
+  <tr data-type="exam"><td>TP recherche opérationnelle</td><td>1</td><td>-</td><td><input type="number" step="0.01"></td></tr>
+  <tr data-type="exam"><td>Management de projet</td><td>2</td><td>-</td><td><input type="number" step="0.01"></td></tr>
+  <tr data-type="exam"><td>Droit de l'entreprise</td><td>1</td><td>-</td><td><input type="number" step="0.01"></td></tr>
+  <tr data-type="exam"><td>Économie de l'entreprise</td><td>1</td><td>-</td><td><input type="number" step="0.01"></td></tr>
+  <tr data-type="exam"><td>Technique d'expression</td><td>1</td><td>-</td><td><input type="number" step="0.01"></td></tr>
+</table>
+
+<button onclick="calculer()">Calculer la moyenne</button>
+
+<div class="result" id="resultat"></div>
+
+  </div>  <script>
+    function calculer() {
+      const lignes = document.querySelectorAll('table tr');
+      let somme = 0;
+      let sommeCoef = 0;
+
+      lignes.forEach((ligne, index) => {
+        if (index === 0) return;
+
+        const coef = Number(ligne.children[1].innerText);
+        const type = ligne.getAttribute('data-type');
+        let moyenneModule = 0;
+
+        if (type === 'tdex') {
+          const td = ligne.children[2].children[0].value;
+          const exam = ligne.children[3].children[0].value;
+          if (td !== '' && exam !== '') {
+            moyenneModule = td * 0.4 + exam * 0.6;
+          } else {
+            return;
+          }
+        } else {
+          const exam = ligne.children[3].children[0].value;
+          if (exam !== '') {
+            moyenneModule = exam;
+          } else {
+            return;
+          }
+        }
+
+        somme += moyenneModule * coef;
+        sommeCoef += coef;
+      });
+
+      if (sommeCoef === 0) {
+        document.getElementById('resultat').innerText = 'Veuillez saisir les notes';
+        return;
+      }
+
+      const moyenne = (somme / sommeCoef).toFixed(2);
+      let decision = moyenne >= 10
+        ? `<div class="admis">Admis ✔</div>`
+        : `<div class="ajourne">Ajourné ✖</div>`;
+
+      document.getElementById('resultat').innerHTML =
+        `Moyenne Semestrielle : ${moyenne} /20<br>` + decision;
+    }
+      });
+
+      if (sommeCoef === 0) {
+        document.getElementById('resultat').innerText = 'Veuillez saisir les notes';
+        return;
+      }
+
+      const moyenne = (somme / sommeCoef).toFixed(2);
+      let decision = moyenne >= 10
+        ? `<div class="admis">Admis ✔</div>`
+        : `<div class="ajourne">Ajourné ✖</div>`;
+
+      document.getElementById('resultat').innerHTML =
+        `Moyenne Semestrielle : ${moyenne} /20<br>` + decision;
+    }
+  </script></body>
+</html>
